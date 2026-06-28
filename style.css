@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e7e7e7;
+}
+
+.loader {
+    position: relative;
+    display: inline-block;
+}
+
+.loader__bar {
+    animation: pulse-wave 0.8s infinite ease-in-out;
+    animation-delay: 0.16s;
+}
+
+.loader__bar,
+.loader__bar::before,
+.loader__bar::after {
+    background-color: #36aa74;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    will-change: transform, opacity;
+}
+
+.loader__bar::before,
+.loader__bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    animation: pulse-wave 0.8s infinite ease-in-out;
+}
+
+.loader__bar::before {
+    left: -125px;
+    animation-delay: 0s;
+}
+
+.loader__bar::after {
+    left: 125px;
+    animation-delay: 0.32s;
+}
+
+@keyframes pulse-wave {
+    0%, 80%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
